@@ -250,6 +250,11 @@ def build(reload_apache):
         raise RuntimeError('Apache refused the new lists, the old ones are back: ' + test.stderr.strip()[-300:])
     subprocess.run(['systemctl', 'reload', 'apache2'], check=True)
     print('Apache reloaded')
+    # The kernel firewall reads the same lists (tools/geo/hx-geo-firewall); refresh it when it is switched on.
+    fw = '/usr/local/sbin/hx-geo-firewall'
+    if os.path.exists(fw) and subprocess.run(['systemctl', 'is-enabled', '--quiet', 'hx-geo-firewall']).returncode == 0:
+        r = subprocess.run([fw, 'apply'], capture_output=True, text=True)
+        print((r.stdout + r.stderr).strip() or 'firewall refreshed')
 
 
 LOG = re.compile(r'^(\S+) \S+ \S+ \[[^\]]+\] "(?:\S+) (\S+)[^"]*" (\d{3}) \S+ "[^"]*" "([^"]*)"')

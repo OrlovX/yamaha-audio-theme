@@ -1,0 +1,67 @@
+#!/bin/bash
+# Europe-only access, enforced in the kernel firewall as well as in Apache.
+#
+# Why: Apache already refuses visitors outside Europe (conf hx-geo), but every refused request still takes
+# one of its worker slots for a moment. On 23 and 25 November 2026 thousands of home-connection crawlers
+# filled the slots that way and real visitors had to wait. This drops them before they reach Apache.
+#
+# What it does: loads the same lists Apache uses (/etc/apache2/hx-geo/europe.inc + allow.inc) into an ipset
+# and drops NEW connections to port 443 from any IPv4 address that is not in it.
+#   - Port 80 stays open: it only redirects to https, and Let's Encrypt renews the certificate through it.
+#   - Port 22 and everything else is untouched. IPv6 is untouched (Apache keeps deciding there).
+#   - Apache's own rule stays on, so the policy is the same with or without this.
+#
+#   hx-geo-firewall apply    (re)load the lists and make sure the rule is there   (run at boot and after hx-geo-update)
+#   hx-geo-firewall off      remove the rule and the set
+#   hx-geo-firewall status   show the rule, its counters and the size of the set
+#   hx-geo-firewall test IP  say whether an address would get through
+#
+# Needs the "ipset" package. Source: the theme, tools/geo/.
+set -euo pipefail
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+DIR=/etc/apache2/hx-geo
+SET=hx_geo
+NEW=hx_geo_new
+RULE=(-p tcp --dport 443 -m conntrack --ctstate NEW -m set ! --match-set "$SET" src -j DROP)
+CIDR='[0-9]{1,3}(\.[0-9]{1,3}){3}/[0-9]{1,2}'
+
+blocks() { grep -Eho "$CIDR" "$DIR/europe.inc" "$DIR/allow.inc" | sort -u; }
+
+apply() {
+	[ -s "$DIR/europe.inc" ] && [ -s "$DIR/allow.inc" ] || { echo "hx-geo-firewall: the lists in $DIR are missing, nothing changed" >&2; exit 1; }
+	local n
+	n=$(blocks | wc -l)
+	[ "$n" -ge 50000 ] || { echo "hx-geo-firewall: only $n blocks in the lists (expected about 100,000), nothing changed" >&2; exit 1; }
+	ipset destroy "$NEW" 2>/dev/null || true
+	{
+		echo "create $NEW hash:net family inet hashsize 65536 maxelem 400000"
+		# the machine itself and private networks (same idea as Apache's "Require local")
+		for x in 127.0.0.0/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16; do echo "add $NEW $x -exist"; done
+		blocks | sed "s|^|add $NEW |; s|$| -exist|"
+	} | ipset restore
+	ipset create "$SET" hash:net family inet hashsize 65536 maxelem 400000 -exist
+	ipset swap "$NEW" "$SET"
+	ipset destroy "$NEW"
+	iptables -C INPUT "${RULE[@]}" 2>/dev/null || iptables -I INPUT 1 "${RULE[@]}"
+	echo "hx-geo-firewall: on, $n blocks let through on port 443"
+}
+
+off() {
+	while iptables -D INPUT "${RULE[@]}" 2>/dev/null; do :; done
+	ipset destroy "$SET" 2>/dev/null || true
+	ipset destroy "$NEW" 2>/dev/null || true
+	echo "hx-geo-firewall: off"
+}
+
+case "${1:-}" in
+	apply) apply ;;
+	off) off ;;
+	status)
+		iptables -L INPUT -v -n --line-numbers | grep -E "match-set $SET|pkts" || echo "rule: not installed"
+		ipset list "$SET" -t 2>/dev/null | grep -E "Number of entries|Size in memory" || echo "set: not loaded"
+		;;
+	test)
+		ipset test "$SET" "${2:?address}" 2>&1 || true
+		;;
+	*) echo "usage: hx-geo-firewall apply|off|status|test IP" >&2; exit 2 ;;
+esac

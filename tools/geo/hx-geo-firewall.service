@@ -1,0 +1,16 @@
+# Loads the Europe-only firewall rule at boot. Install: copy to /etc/systemd/system/, then
+#   systemctl daemon-reload && systemctl enable --now hx-geo-firewall
+# Switch off:  systemctl disable --now hx-geo-firewall   (ExecStop removes the rule)
+[Unit]
+Description=Europe-only access on port 443 (ipset from /etc/apache2/hx-geo)
+After=network.target
+ConditionPathExists=/etc/apache2/hx-geo/europe.inc
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/hx-geo-firewall apply
+ExecStop=/usr/local/sbin/hx-geo-firewall off
+
+[Install]
+WantedBy=multi-user.target
