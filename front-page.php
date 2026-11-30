@@ -50,6 +50,14 @@ $rates    = (int) yamaha_audio_opt( 'rates_count' );
 			<li><?php echo yamaha_audio_icon( 'truck', 16 ); ?><?php printf( esc_html__( 'Transport gratuit peste %d lei', 'yamaha-audio' ), (int) yamaha_audio_opt( 'free_shipping_min' ) ); ?></li>
 			<li><?php echo yamaha_audio_icon( 'card', 16 ); ?><?php printf( esc_html__( '%d rate fără dobândă', 'yamaha-audio' ), $rates ); ?></li>
 			<li><?php echo yamaha_audio_icon( 'pin', 16 ); ?><?php esc_html_e( 'Showroom în București', 'yamaha-audio' ); ?></li>
+			<?php
+			// The showroom's programme, live: open now / closed (public holidays included), kept right by the script on cached pages.
+			list( $hx_open, $hx_open_label ) = yamaha_audio_open_state();
+			$hx_contact = get_page_by_path( 'contact' );
+			?>
+			<li class="hx-hero__open">
+				<a class="hx-open<?php echo $hx_open ? ' is-open' : ' is-closed'; ?>" href="<?php echo esc_url( $hx_contact ? get_permalink( $hx_contact ) : home_url( '/contact/' ) ); ?>"<?php echo yamaha_audio_open_attrs(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>><span class="hx-open__led" aria-hidden="true"></span><span class="hx-open__label"><?php echo esc_html( $hx_open_label ); ?></span></a>
+			</li>
 		</ul>
 	</div>
 
