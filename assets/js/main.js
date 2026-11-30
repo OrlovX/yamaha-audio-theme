@@ -328,7 +328,11 @@
 	if (buybar && summary && 'IntersectionObserver' in window) {
 		var target = summary.querySelector('.single_add_to_cart_button') || summary;
 		var io = new IntersectionObserver(function (entries) {
-			var visible = entries[0].isIntersecting || entries[0].boundingClientRect.top > 0;
+			// Side by side (desktop) the button is in view from the start, so the bar waits until it has scrolled away.
+			// Stacked (phones, tablets) the photo fills the first screen and the button is far below: there the bar
+			// is up whenever the real button is not on screen, so price and "Adaugă în coș" are always at hand.
+			var stacked = window.matchMedia('(max-width: 900px)').matches;
+			var visible = entries[0].isIntersecting || (!stacked && entries[0].boundingClientRect.top > 0);
 			buybar.hidden = visible;
 			buybar.classList.toggle('is-visible', !visible);
 		}, { rootMargin: '-130px 0px 0px 0px' });

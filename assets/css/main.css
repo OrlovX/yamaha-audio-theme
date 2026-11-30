@@ -1227,6 +1227,10 @@ a.hx-award:hover { border-color: rgba(var(--hx-accent-rgb), .9); background: rgb
 
 .hx-single__secondary { display: flex; gap: 10px; flex-wrap: wrap; }
 .hx-single__secondary .hx-btn { flex: 1; min-height: 48px; font-size: 15px; }
+/* Why buy here: three short reasons right under the price */
+.hx-single__why { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; font-weight: 600; color: var(--hx-text); }
+.hx-single__why li { display: flex; align-items: center; gap: 7px; }
+.hx-single__why .hx-icon { color: var(--hx-accent); flex: none; }
 .hx-single__trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--hx-muted); }
 .hx-single__trust li { display: flex; align-items: center; gap: 6px; }
 .hx-single__trust li::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--hx-accent); }

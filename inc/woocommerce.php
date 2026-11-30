@@ -153,6 +153,7 @@ add_action( 'init', function () {
 
 add_action( 'woocommerce_single_product_summary', 'yamaha_audio_single_kicker', 4 );
 add_action( 'woocommerce_single_product_summary', 'yamaha_audio_single_price', 10 );
+add_action( 'woocommerce_single_product_summary', 'yamaha_audio_single_why', 12 );
 add_action( 'woocommerce_single_product_summary', 'yamaha_audio_single_promises', 25 );
 add_action( 'woocommerce_single_product_summary', 'yamaha_audio_single_secondary', 32 );
 add_action( 'woocommerce_single_product_summary', 'yamaha_audio_single_trust', 35 );
@@ -190,6 +191,22 @@ function yamaha_audio_single_price() {
 		);
 	}
 	echo '</div>';
+}
+
+/**
+ * Right under the price: why buy it here — the things a shop with the same price cannot say
+ * (Customizer → "De ce de la noi", items separated by "|").
+ */
+function yamaha_audio_single_why() {
+	$items = array_filter( array_map( 'trim', explode( '|', (string) yamaha_audio_opt( 'single_why' ) ) ) );
+	if ( ! $items ) {
+		return;
+	}
+	echo '<ul class="hx-single__why">';
+	foreach ( array_slice( $items, 0, 4 ) as $item ) {
+		echo '<li>' . yamaha_audio_icon( 'check', 15 ) . '<span>' . esc_html( $item ) . '</span></li>';
+	}
+	echo '</ul>';
 }
 
 function yamaha_audio_qty_text( $qty ) {
