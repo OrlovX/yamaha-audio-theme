@@ -577,6 +577,8 @@ html[data-theme="light"] .hx-mnav__theme .hx-theme__to-dark { display: inline; }
 .hx-hero__proof li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
 .hx-hero__proof .hx-icon { color: var(--hx-accent); }
 .hx-hero__open a { color: inherit; text-decoration: none; }
+.hx-hero__open .hx-open { gap: 8px; }
+.hx-hero__open .hx-open__led { margin: 0 4px; } /* sits where the 16px icons of the other lines sit */
 .hx-hero__open a:hover .hx-open__label { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Product spotlight (hero right side): warm light on the top edge, like a lit front panel */
