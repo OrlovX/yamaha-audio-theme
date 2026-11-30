@@ -69,13 +69,13 @@ function yamaha_audio_option_defaults() {
 		'pickup_promise'      => 'Sau ridicare din showroom Cotroceni, în aceeași zi.',
 		'backorder_promise'   => 'Produs la comandă: îl aducem pentru tine și te contactăm cu termenul de livrare după confirmarea comenzii.',
 		'outofstock_note'     => 'Momentan indisponibil. Scrie‑ne pe WhatsApp și îți spunem când revine în stoc.',
-		'single_why'          => 'Importator Yamaha Audio în România | Showroom în București, cu audiții | Livrare în 24 de ore din stoc',
+		'single_why'          => 'Importator Yamaha Audio în România | Showroom în București, cu audiții | Din stoc, livrat a doua zi lucrătoare',
 		'warranty_text'       => 'Garanție 2 ani, service autorizat',
 		'returns_text'        => 'Retur în 14 zile',
 		'invoice_text'        => 'Factură fiscală, plată securizată',
 
 		// Hero.
-		'hero_eyebrow'        => 'Importator Yamaha Audio în România · în stoc, livrare în 24h',
+		'hero_eyebrow'        => 'Importator Yamaha Audio în România · din stoc, livrat a doua zi lucrătoare',
 		'hero_title'          => 'Yamaha. Ascultă diferența.',
 		'hero_text'           => 'Receivere AV, amplificatoare și receivere stereo, streamere MusicCast, boxe și căști Yamaha — în stoc în București, livrate în 24 de ore. Până la 6 rate fără dobândă cu Card Avantaj.',
 		'hero_product'        => 0,
