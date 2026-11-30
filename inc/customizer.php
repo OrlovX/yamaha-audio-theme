@@ -75,7 +75,7 @@ function yamaha_audio_option_defaults() {
 		'invoice_text'        => 'Factură fiscală, plată securizată',
 
 		// Hero.
-		'hero_eyebrow'        => 'Dealer autorizat Yamaha · în stoc, livrare în 24h',
+		'hero_eyebrow'        => 'Importator Yamaha Audio în România · în stoc, livrare în 24h',
 		'hero_title'          => 'Yamaha. Ascultă diferența.',
 		'hero_text'           => 'Receivere AV, amplificatoare și receivere stereo, streamere MusicCast, boxe și căști Yamaha — în stoc în București, livrate în 24 de ore. Până la 6 rate fără dobândă cu Card Avantaj.',
 		'hero_product'        => 0,
