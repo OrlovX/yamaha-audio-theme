@@ -53,7 +53,7 @@ if ( preg_match( '/\[contact-form-7[^\]]*\]/', $content, $m ) ) {
 	<div class="hx-contact__grid">
 		<div class="hx-contact__col">
 			<section class="hx-contact__card">
-				<div class="hx-contact__status hx-open<?php echo $open ? ' is-open' : ' is-closed'; ?>"><span class="hx-open__led" aria-hidden="true"></span><span class="hx-open__label"><?php echo esc_html( $open_label ); ?></span></div>
+				<div class="hx-contact__status hx-open<?php echo $open ? ' is-open' : ' is-closed'; ?>"<?php echo yamaha_audio_open_attrs(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>><span class="hx-open__led" aria-hidden="true"></span><span class="hx-open__label"><?php echo esc_html( $open_label ); ?></span></div>
 				<ul class="hx-contact__list">
 					<li><?php echo yamaha_audio_icon( 'pin', 18 ); ?><div><strong><?php echo esc_html( $address ); ?></strong><span><?php esc_html_e( 'Intrarea la stradă, parter', 'yamaha-audio' ); ?></span></div></li>
 					<li><?php echo yamaha_audio_icon( 'clock', 18 ); ?><div>

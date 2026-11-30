@@ -219,28 +219,123 @@ function yamaha_audio_hours_table() {
 }
 
 /**
- * Open/closed state right now (site timezone): [ is_open, label ].
+ * Romanian public holidays (zile libere legale) of a year: [ 'Y-m-d' => short name ]. The fixed ones, plus the
+ * ones that move with Orthodox Easter (Good Friday, Easter, Easter Monday, Pentecost and its Monday).
+ */
+function yamaha_audio_public_holidays( $year ) {
+	static $cache = array();
+	$year = (int) $year;
+	if ( isset( $cache[ $year ] ) ) {
+		return $cache[ $year ];
+	}
+	$days = array(
+		'01-01' => 'Anul Nou',
+		'01-02' => 'Anul Nou',
+		'01-06' => 'Boboteaza',
+		'01-07' => 'Sf. Ioan',
+		'01-24' => 'Ziua Unirii',
+		'05-01' => 'Ziua Muncii',
+		'06-01' => 'Ziua Copilului',
+		'08-15' => 'Sf. Maria',
+		'11-30' => 'Sf. Andrei',
+		'12-01' => 'Ziua Națională',
+		'12-25' => 'Crăciunul',
+		'12-26' => 'Crăciunul',
+	);
+	$out = array();
+	foreach ( $days as $md => $name ) {
+		$out[ $year . '-' . $md ] = $name;
+	}
+	// Orthodox Easter: the Julian-calendar date (Meeus), moved to the civil calendar (+13 days until 2099).
+	$a      = $year % 4;
+	$b      = $year % 7;
+	$c      = $year % 19;
+	$d      = ( 19 * $c + 15 ) % 30;
+	$e      = ( 2 * $a + 4 * $b - $d + 34 ) % 7;
+	$month  = intdiv( $d + $e + 114, 31 );
+	$day    = ( $d + $e + 114 ) % 31 + 1;
+	$easter = ( new DateTimeImmutable( sprintf( '%04d-%02d-%02d', $year, $month, $day ), new DateTimeZone( 'UTC' ) ) )->modify( '+13 days' );
+	foreach ( array( -2 => 'Vinerea Mare', 0 => 'Paștele', 1 => 'Paștele', 49 => 'Rusaliile', 50 => 'Rusaliile' ) as $offset => $name ) {
+		$out[ $easter->modify( ( $offset >= 0 ? '+' : '' ) . $offset . ' days' )->format( 'Y-m-d' ) ] = $name;
+	}
+	ksort( $out );
+	$cache[ $year ] = $out;
+	return $out;
+}
+
+/**
+ * Days the showroom is closed although the weekly programme says open: the public holidays, plus any dates typed
+ * in the Customizer ("Zile închise suplimentare", e.g. "2026-12-24, 2026-12-31: Inventar"). Dates listed under
+ * "Zile lucrate" are open even if they are a public holiday. Returns [ 'Y-m-d' => name ] from today, $days ahead.
+ */
+function yamaha_audio_closed_days( $days = 75 ) {
+	$parse = function ( $text ) {
+		$out = array();
+		foreach ( preg_split( '/[,;\n]+/', (string) $text ) as $piece ) {
+			if ( preg_match( '/(\d{4})-(\d{1,2})-(\d{1,2})\s*:?\s*(.*)$/', trim( $piece ), $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) {
+				$out[ sprintf( '%04d-%02d-%02d', $m[1], $m[2], $m[3] ) ] = trim( $m[4] );
+			}
+		}
+		return $out;
+	};
+	$extra  = $parse( yamaha_audio_opt( 'hours_closed_dates' ) );
+	$worked = $parse( yamaha_audio_opt( 'hours_open_dates' ) );
+	$today  = current_datetime();
+	$all    = yamaha_audio_public_holidays( (int) $today->format( 'Y' ) ) + yamaha_audio_public_holidays( (int) $today->format( 'Y' ) + 1 );
+	foreach ( $extra as $date => $name ) {
+		$all[ $date ] = '' !== $name ? $name : ( $all[ $date ] ?? '' );
+	}
+	$from = $today->format( 'Y-m-d' );
+	$to   = $today->modify( '+' . (int) $days . ' days' )->format( 'Y-m-d' );
+	$out  = array();
+	foreach ( $all as $date => $name ) {
+		if ( $date >= $from && $date <= $to && ! isset( $worked[ $date ] ) ) {
+			$out[ $date ] = $name;
+		}
+	}
+	ksort( $out );
+	return (array) apply_filters( 'yamaha_audio_closed_days', $out );
+}
+
+/**
+ * The attributes a live open/closed label carries so the script can keep it right on cached pages:
+ * the weekly programme and the closed days ahead.
+ */
+function yamaha_audio_open_attrs() {
+	$hours = wp_json_encode( array_map( function ( $r ) { return $r ?: null; }, yamaha_audio_hours_table() ) );
+	return " data-hx-hours='" . esc_attr( $hours ) . "' data-hx-closed='" . esc_attr( wp_json_encode( (object) yamaha_audio_closed_days() ) ) . "'";
+}
+
+/**
+ * Open/closed state right now (site timezone): [ is_open, label ]. Public holidays count as closed days.
  */
 function yamaha_audio_open_state() {
-	$table = yamaha_audio_hours_table();
-	$now   = current_datetime(); // site timezone
-	$dow   = (int) $now->format( 'N' );
-	$mins  = (int) $now->format( 'G' ) * 60 + (int) $now->format( 'i' );
-	$fmt   = function ( $m ) { return sprintf( '%02d:%02d', intdiv( $m, 60 ), $m % 60 ); };
-	$days  = array( 1 => 'luni', 2 => 'marți', 3 => 'miercuri', 4 => 'joi', 5 => 'vineri', 6 => 'sâmbătă', 7 => 'duminică' );
+	$table  = yamaha_audio_hours_table();
+	$closed = yamaha_audio_closed_days();
+	$now    = current_datetime(); // site timezone
+	$dow    = (int) $now->format( 'N' );
+	$mins   = (int) $now->format( 'G' ) * 60 + (int) $now->format( 'i' );
+	$fmt    = function ( $m ) { return sprintf( '%02d:%02d', intdiv( $m, 60 ), $m % 60 ); };
+	$days   = array( 1 => 'luni', 2 => 'marți', 3 => 'miercuri', 4 => 'joi', 5 => 'vineri', 6 => 'sâmbătă', 7 => 'duminică' );
 
-	$today = $table[ $dow ];
+	$date    = $now->format( 'Y-m-d' );
+	$holiday = array_key_exists( $date, $closed );
+	$today   = $holiday ? null : $table[ $dow ];
 	if ( $today && $mins >= $today[0] && $mins < $today[1] ) {
 		return array( true, sprintf( __( 'Deschis acum · până la %s', 'yamaha-audio' ), $fmt( $today[1] ) ) );
 	}
 	if ( $today && $mins < $today[0] ) {
 		return array( false, sprintf( __( 'Deschidem azi la %s', 'yamaha-audio' ), $fmt( $today[0] ) ) );
 	}
-	for ( $i = 1; $i <= 7; $i++ ) {
-		$d = ( $dow + $i - 1 ) % 7 + 1;
-		if ( $table[ $d ] ) {
-			$when = 1 === $i ? __( 'mâine', 'yamaha-audio' ) : $days[ $d ];
-			return array( false, sprintf( __( 'Ne vedem %1$s de la %2$s', 'yamaha-audio' ), $when, $fmt( $table[ $d ][0] ) ) );
+	// "Closed today" is said only when today would normally be a working day.
+	$prefix = $holiday && $table[ $dow ] ? ( '' !== $closed[ $date ] ? sprintf( __( 'Închis azi (%s) · ', 'yamaha-audio' ), $closed[ $date ] ) : __( 'Închis azi · ', 'yamaha-audio' ) ) : '';
+	for ( $i = 1; $i <= 21; $i++ ) {
+		$next = $now->modify( '+' . $i . ' days' );
+		$d    = (int) $next->format( 'N' );
+		if ( $table[ $d ] && ! array_key_exists( $next->format( 'Y-m-d' ), $closed ) ) {
+			$when = 1 === $i ? __( 'mâine', 'yamaha-audio' ) : ( $i <= 6 ? $days[ $d ] : sprintf( '%s, %s', $days[ $d ], $next->format( 'j.m' ) ) );
+			$text = sprintf( __( 'Ne vedem %1$s de la %2$s', 'yamaha-audio' ), $when, $fmt( $table[ $d ][0] ) );
+			return array( false, $prefix ? $prefix . lcfirst( $text ) : $text );
 		}
 	}
 	return array( false, __( 'Închis', 'yamaha-audio' ) );

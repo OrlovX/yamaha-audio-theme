@@ -163,29 +163,43 @@
 	doc.addEventListener('click', function (e) { if (!e.target.closest('.hx-nav')) { closeAll(); } });
 
 	/* ---------- Open / closed status (Europe/Bucharest), kept fresh on cached pages ---------- */
-	var openEl = $('.hx-open[data-hx-hours]');
-	if (openEl) {
+	$$('.hx-open[data-hx-hours]').forEach(function (openEl) {
 		var hoursTable = null;
 		try { hoursTable = JSON.parse(openEl.getAttribute('data-hx-hours')); } catch (e) { hoursTable = null; }
 		var fmtMin = function (m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); };
 		var dayNames = { 1: 'luni', 2: 'marți', 3: 'miercuri', 4: 'joi', 5: 'vineri', 6: 'sâmbătă', 7: 'duminică' };
+		// Days closed although the weekly programme says open (public holidays, typed dates): { 'YYYY-MM-DD': name }.
+		var closedDays = {};
+		try { closedDays = JSON.parse(openEl.getAttribute('data-hx-closed') || '{}') || {}; } catch (e) { closedDays = {}; }
+		var pad2 = function (n) { return ('0' + n).slice(-2); };
 		var updateOpen = function () {
 			if (!hoursTable) { return; }
 			var parts;
 			try {
-				parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bucharest', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+				parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bucharest', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
 			} catch (e) { return; }
 			var get = function (t) { var p = parts.filter(function (x) { return x.type === t; })[0]; return p ? p.value : ''; };
 			var dow = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[get('weekday')];
 			var mins = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
-			var today = hoursTable[dow];
+			// The Bucharest calendar date, and the dates after it (UTC arithmetic on the date alone: no DST surprises).
+			var base = Date.UTC(parseInt(get('year'), 10), parseInt(get('month'), 10) - 1, parseInt(get('day'), 10));
+			var dateAt = function (i) { var d = new Date(base + i * 86400000); return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); };
+			var isClosed = function (i) { return Object.prototype.hasOwnProperty.call(closedDays, dateAt(i)); };
+			var holiday = isClosed(0);
+			var today = holiday ? null : hoursTable[dow];
 			var open = false, label = '';
 			if (today && mins >= today[0] && mins < today[1]) { open = true; label = 'Deschis acum · până la ' + fmtMin(today[1]); }
 			else if (today && mins < today[0]) { label = 'Deschidem azi la ' + fmtMin(today[0]); }
 			else {
-				for (var i = 1; i <= 7; i++) {
+				var prefix = holiday && hoursTable[dow] ? (closedDays[dateAt(0)] ? 'Închis azi (' + closedDays[dateAt(0)] + ') · ' : 'Închis azi · ') : '';
+				for (var i = 1; i <= 21; i++) {
 					var d = (dow + i - 1) % 7 + 1;
-					if (hoursTable[d]) { label = 'Ne vedem ' + (i === 1 ? 'mâine' : dayNames[d]) + ' de la ' + fmtMin(hoursTable[d][0]); break; }
+					if (hoursTable[d] && !isClosed(i)) {
+						var nd = new Date(base + i * 86400000);
+						var when = i === 1 ? 'mâine' : (i <= 6 ? dayNames[d] : dayNames[d] + ', ' + nd.getUTCDate() + '.' + pad2(nd.getUTCMonth() + 1));
+						label = (prefix ? prefix + 'ne vedem ' : 'Ne vedem ') + when + ' de la ' + fmtMin(hoursTable[d][0]);
+						break;
+					}
 				}
 			}
 			if (!label) { return; }
@@ -200,7 +214,7 @@
 		updateOpen();
 		setInterval(updateOpen, 60000);
 		requestAnimationFrame(function () { openEl.classList.add('is-sweep'); });
-	}
+	});
 
 	/* ---------- Top bar ticker on phones: one item at a time, rotating ---------- */
 	var ticker = $('[data-hx-ticker]');
