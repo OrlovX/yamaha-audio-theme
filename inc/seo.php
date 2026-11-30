@@ -29,7 +29,7 @@ function yamaha_audio_seo_meta() {
 	if ( is_front_page() ) {
 		// Titles: ~60 characters fit in a search result; the site's name in capitals took 20 of them.
 		$meta['title'] = 'Yamaha Audio România – receivere, amplificatoare, boxe Hi‑Fi';
-		$meta['desc']  = sprintf( 'Dealer autorizat Yamaha: receivere AV și stereo, amplificatoare, MusicCast, boxe și căști. Showroom în București, livrare în 24h, %d rate fără dobândă.', $rates );
+		$meta['desc']  = sprintf( 'Importator Yamaha Audio în România: receivere AV și stereo, amplificatoare, MusicCast, boxe și căști. Showroom în București, livrare în 24h, %d rate fără dobândă.', $rates );
 	} elseif ( class_exists( 'WooCommerce' ) && is_product_category() ) {
 		$term = get_queried_object();
 		if ( $term ) {
