@@ -3,8 +3,8 @@
  * Adds the product barcode (EAN, WooCommerce's "GTIN, UPC, EAN or ISBN" field) to the Google feeds of CTX Feed.
  * Run once: wp eval-file wp-content/themes/<theme>/tools/feed-gtin.php   (add "apply" to write; without it, only reports)
  */
-global $wpdb, $args;
-$apply = in_array( 'apply', (array) $args, true );
+global $wpdb;
+$apply = isset( $args ) && in_array( 'apply', (array) $args, true );
 $names = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'wf\_feed\_%' OR option_name LIKE 'wf\_config%'" );
 $lists = array( 'mattributes' => 'gtin', 'type' => 'attribute', 'attributes' => 'gtin_upc_ean_isbn', 'default' => '', 'prefix' => '', 'suffix' => '', 'output_type' => array( '1' ), 'limit' => '' );
 foreach ( $names as $name ) {
