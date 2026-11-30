@@ -1477,6 +1477,18 @@ form.cart .wpa_hidden_field, form.cart .wpa-admin-notice, form.cart .wpa-test-ms
 .related > h2, .up-sells > h2, .cross-sells > h2 { font-size: 30px; }
 
 /* Reviews */
+/* Questions before buying (product page) */
+.hx-faq__list { display: flex; flex-direction: column; border-top: 1px solid var(--hx-line); max-width: 860px; }
+.hx-faq__item { border-bottom: 1px solid var(--hx-line); }
+.hx-faq__item summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 2px; font-weight: 600; }
+.hx-faq__item summary::-webkit-details-marker { display: none; }
+.hx-faq__item summary::after { content: "+"; font-weight: 400; font-size: 20px; line-height: 1; color: var(--hx-muted); transition: transform .2s var(--hx-ease); }
+.hx-faq__item[open] summary::after { transform: rotate(45deg); }
+.hx-faq__item p { padding: 0 2px 18px; color: var(--hx-text-2); max-width: 70ch; }
+.hx-faq__item a { color: var(--hx-accent); white-space: nowrap; }
+/* Rating under the product title */
+.hx-single__rating { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--hx-text-2); text-decoration: none; }
+.hx-single__rating .star-rating { color: var(--hx-accent); }
 .hx-reviews #reviews { display: flex; flex-direction: column; gap: 18px; }
 .hx-reviews .commentlist { list-style: none; display: flex; flex-direction: column; gap: 16px; }
 .hx-reviews .comment_container { display: flex; gap: 14px; padding: 18px; border-radius: var(--hx-radius-sm); background: var(--hx-surface); border: 1px solid var(--hx-line); }

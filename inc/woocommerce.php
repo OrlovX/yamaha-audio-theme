@@ -330,8 +330,10 @@ function yamaha_audio_single_sections() {
 		echo '</dl></section>';
 	}
 
-	// Reviews stay available but only when there are any.
-	if ( comments_open() && $product->get_review_count() > 0 ) {
+	yamaha_audio_single_faq();
+
+	// Reviews: the list when there are any, and always the form, so the first one can be written.
+	if ( comments_open() ) {
 		echo '<section class="hx-section hx-section--tight hx-reviews">';
 		comments_template();
 		echo '</section>';

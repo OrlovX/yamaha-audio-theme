@@ -71,6 +71,8 @@ function yamaha_audio_option_defaults() {
 		'outofstock_note'     => 'Momentan indisponibil. Scrie‑ne pe WhatsApp și îți spunem când revine în stoc.',
 		'single_why'          => 'Importator Yamaha Audio în România | Showroom în București, cu audiții | Din stoc, livrat a doua zi lucrătoare',
 		'warranty_text'       => 'Garanție 2 ani, service autorizat',
+		'review_request_enabled' => false,
+		'review_request_days' => 7,
 		'returns_text'        => 'Retur în 14 zile',
 		'invoice_text'        => 'Factură fiscală, plată securizată',
 
@@ -194,6 +196,8 @@ add_action(
 			array( 'hx_promises', 'warranty_text', 'Garanție', 'text' ),
 			array( 'hx_promises', 'returns_text', 'Retur', 'text' ),
 			array( 'hx_promises', 'invoice_text', 'Plată / factură', 'text' ),
+			array( 'hx_promises', 'review_request_enabled', 'Trimite clientului o invitație de recenzie după ce comanda este finalizată', 'checkbox' ),
+			array( 'hx_promises', 'review_request_days', 'Invitația de recenzie: la câte zile după finalizare', 'number' ),
 
 			array( 'hx_hero', 'hero_eyebrow', 'Text mic deasupra titlului', 'text' ),
 			array( 'hx_hero', 'hero_title', 'Titlu', 'text' ),
