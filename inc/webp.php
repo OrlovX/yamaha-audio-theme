@@ -69,8 +69,22 @@ add_filter( 'wp_get_attachment_image_attributes', function ( $attr ) {
 		if ( ! empty( $attr['srcset'] ) ) {
 			$attr['srcset'] = yamaha_audio_webp_srcset( $attr['srcset'] );
 		}
+		// The product gallery's big picture (hover zoom and the full-screen view) – otherwise the original file,
+		// often over 1 MB, is downloaded on every product page.
+		foreach ( array( 'data-large_image', 'data-src' ) as $key ) {
+			if ( ! empty( $attr[ $key ] ) ) {
+				$attr[ $key ] = yamaha_audio_webp_url( $attr[ $key ] );
+			}
+		}
 	}
 	return $attr;
+}, 99 );
+
+// Hover zoom needs a mouse: on phones and tablets it only costs the download of the big picture.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( function_exists( 'is_product' ) && is_product() && wp_script_is( 'wc-single-product', 'registered' ) ) {
+		wp_add_inline_script( 'wc-single-product', "if(window.wc_single_product_params&&window.matchMedia&&window.matchMedia('(hover: none)').matches){wc_single_product_params.zoom_enabled='';}", 'before' );
+	}
 }, 99 );
 // Images inside post and product content.
 add_filter( 'wp_content_img_tag', function ( $tag ) {
