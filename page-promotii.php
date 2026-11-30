@@ -123,7 +123,7 @@ $rates = (int) yamaha_audio_opt( 'rates_count' );
 	<header class="hx-shop__head">
 		<div class="hx-shop__titles">
 			<?php $camp = yamaha_audio_campaign(); ?>
-			<span class="hx-eyebrow"><?php echo $camp && $camp['end_txt'] ? esc_html( sprintf( __( 'Până pe %s · doar produse în stoc · livrare în 24h', 'yamaha-audio' ), $camp['end_txt'] ) ) : esc_html__( 'Doar produse în stoc · livrare în 24h', 'yamaha-audio' ); ?></span>
+			<span class="hx-eyebrow"><?php echo $camp && $camp['end_txt'] ? esc_html( sprintf( __( 'Până pe %s · doar produse în stoc · livrare a doua zi lucrătoare', 'yamaha-audio' ), $camp['end_txt'] ) ) : esc_html__( 'Doar produse în stoc · livrare a doua zi lucrătoare', 'yamaha-audio' ); ?></span>
 			<h1 class="hx-shop__title<?php echo $camp ? ' hx-shop__title--camp' : ''; ?>"><?php echo $camp ? esc_html( $camp['name'] ) : esc_html( get_the_title() ); ?></h1>
 			<?php if ( $camp && $camp['tagline'] ) : ?><p class="hx-shop__text hx-shop__text--camp"><?php echo esc_html( $camp['tagline'] ); ?></p><?php endif; ?>
 			<p class="hx-shop__text"><?php esc_html_e( 'Reduceri reale, calculate față de cel mai mic preț din ultimele 30 de zile. Fiecare produs de aici este în stoc și pleacă în aceeași zi.', 'yamaha-audio' ); ?></p>
@@ -175,7 +175,7 @@ $rates = (int) yamaha_audio_opt( 'rates_count' );
 				<li class="hx-helpcard">
 					<div>
 						<span class="hx-eyebrow"><?php esc_html_e( 'Vrei un pachet la preț de ofertă?', 'yamaha-audio' ); ?></span>
-						<span class="hx-helpcard__title"><?php esc_html_e( 'Combinăm ofertele într‑un sistem complet, cu preț ferm, gata de ascultat în 24 de ore.', 'yamaha-audio' ); ?></span>
+						<span class="hx-helpcard__title"><?php esc_html_e( 'Combinăm ofertele într‑un sistem complet, cu preț ferm, livrat a doua zi lucrătoare.', 'yamaha-audio' ); ?></span>
 					</div>
 					<div>
 						<a class="hx-btn hx-btn--primary hx-btn--sm" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Scrie‑ne pe WhatsApp', 'yamaha-audio' ); ?></a>

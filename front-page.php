@@ -230,7 +230,7 @@ $wa_system = yamaha_audio_whatsapp_url( __( 'Bună! Vreau un sistem Yamaha / Mus
 				<ul class="hx-band__steps" aria-label="<?php esc_attr_e( 'Cum funcționează', 'yamaha-audio' ); ?>">
 					<li><strong>1</strong><span><?php esc_html_e( 'Ne spui camerele, muzica și bugetul', 'yamaha-audio' ); ?></span></li>
 					<li><strong>2</strong><span><?php esc_html_e( 'Îți propunem sistemul, cu prețuri ferme', 'yamaha-audio' ); ?></span></li>
-					<li><strong>3</strong><span><?php esc_html_e( 'Îl livrăm în 24 de ore și îl configurăm împreună, din aplicația MusicCast', 'yamaha-audio' ); ?></span></li>
+					<li><strong>3</strong><span><?php esc_html_e( 'Îl livrăm a doua zi lucrătoare și îl configurăm împreună, din aplicația MusicCast', 'yamaha-audio' ); ?></span></li>
 				</ul>
 			</div>
 			<div class="hx-band__side">

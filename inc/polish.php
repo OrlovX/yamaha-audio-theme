@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 function yamaha_audio_polish_cfg() {
 	return array(
 		'shop_title' => 'Magazin Yamaha: toate produsele în stoc | Yamaha Audio România',
-		'shop_desc'  => 'Tot catalogul Yamaha: receivere, amplificatoare, boxe, soundbaruri, MusicCast și căști, în stoc în București. Livrare în 24h, rate fără dobândă, garanție 2 ani.',
+		'shop_desc'  => 'Tot catalogul Yamaha: receivere, amplificatoare, boxe, soundbaruri, MusicCast și căști, în stoc în București. Livrare a doua zi lucrătoare, rate fără dobândă, garanție 2 ani.',
 		'blog_desc'  => 'Articole despre tehnologiile și produsele Yamaha: receivere, MusicCast, sunet surround și ghiduri de alegere.',
 		'flat_rate'  => 0,        // rate under the free-shipping threshold not published: left out of the markup.
 		'brand'      => 'Yamaha', // single-brand shop.

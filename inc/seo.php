@@ -29,7 +29,7 @@ function yamaha_audio_seo_meta() {
 	if ( is_front_page() ) {
 		// Titles: ~60 characters fit in a search result; the site's name in capitals took 20 of them.
 		$meta['title'] = 'Yamaha Audio România – receivere, amplificatoare, boxe Hi‑Fi';
-		$meta['desc']  = sprintf( 'Importator Yamaha Audio în România: receivere AV și stereo, amplificatoare, MusicCast, boxe și căști. Showroom în București, livrare în 24h, %d rate fără dobândă.', $rates );
+		$meta['desc']  = sprintf( 'Importator Yamaha Audio în România: receivere AV și stereo, amplificatoare, MusicCast, boxe și căști. Showroom în București, livrare a doua zi lucrătoare, %d rate fără dobândă.', $rates );
 	} elseif ( class_exists( 'WooCommerce' ) && is_product_category() ) {
 		$term = get_queried_object();
 		if ( $term ) {
@@ -40,7 +40,7 @@ function yamaha_audio_seo_meta() {
 				if ( ! $count ) {
 					$count = (int) get_term_meta( $term->term_id, 'product_count_product_cat', true ) ?: (int) $term->count;
 				}
-				$meta['desc'] = sprintf( '%1$s Yamaha: %2$d modele, în stoc în București, livrare în 24h, garanție 2 ani, până la %3$d rate fără dobândă. Vino să le asculți în showroom‑ul %4$s sau cere o recomandare pe WhatsApp.', $term->name, $count, $rates, $site );
+				$meta['desc'] = sprintf( '%1$s Yamaha: %2$d modele, în stoc în București, livrare a doua zi lucrătoare, garanție 2 ani, până la %3$d rate fără dobândă. Vino să le asculți în showroom‑ul %4$s sau cere o recomandare pe WhatsApp.', $term->name, $count, $rates, $site );
 			}
 		}
 	} elseif ( class_exists( 'WooCommerce' ) && is_product() ) {
@@ -50,8 +50,8 @@ function yamaha_audio_seo_meta() {
 			if ( strlen( $short ) < 60 || yamaha_audio_is_name_like( $short, $product ) ) {
 				$lead = function_exists( 'yamaha_audio_product_lead' ) ? yamaha_audio_product_lead( $product, 40 ) : '';
 				$meta['desc'] = $lead
-					? $lead . ' ' . sprintf( 'În stoc la %s, livrare în 24h, garanție 2 ani.', $site )
-					: sprintf( '%1$s – preț, specificații și disponibilitate la %2$s. Livrare în 24h, garanție 2 ani, ascultare în showroom.', $product->get_name(), $site );
+					? $lead . ' ' . sprintf( 'În stoc la %s, livrare a doua zi lucrătoare, garanție 2 ani.', $site )
+					: sprintf( '%1$s – preț, specificații și disponibilitate la %2$s. Livrare a doua zi lucrătoare din stoc, garanție 2 ani, ascultare în showroom.', $product->get_name(), $site );
 			}
 		}
 	} elseif ( is_page( 'promotii' ) ) {
@@ -59,7 +59,7 @@ function yamaha_audio_seo_meta() {
 		$meta['title'] = $camp && ! empty( $camp['name'] )
 			? sprintf( '%s – promoții Yamaha | Yamaha Audio', $camp['name'] )
 			: 'Promoții Yamaha – oferte în stoc | Yamaha Audio';
-		$meta['desc'] = sprintf( 'Toate produsele Yamaha la ofertă, în stoc: reduceri reale față de cel mai mic preț din ultimele 30 de zile, livrare în 24h, până la %d rate fără dobândă.', $rates );
+		$meta['desc'] = sprintf( 'Toate produsele Yamaha la ofertă, în stoc: reduceri reale față de cel mai mic preț din ultimele 30 de zile, livrare a doua zi lucrătoare, până la %d rate fără dobândă.', $rates );
 	} elseif ( is_page( 'contact' ) ) {
 		$meta['title'] = 'Contact – showroom Yamaha în București | Yamaha Audio';
 		$meta['desc'] = sprintf( 'Showroom %5$s, %1$s. Program: %2$s. Telefon/WhatsApp %3$s, e‑mail %4$s. Programează o audiție sau scrie‑ne pentru o recomandare.', yamaha_audio_opt( 'topbar_address' ), yamaha_audio_opt( 'topbar_hours' ), yamaha_audio_opt( 'phone' ), yamaha_audio_opt( 'topbar_email' ), $site );

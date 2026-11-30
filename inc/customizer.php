@@ -77,7 +77,7 @@ function yamaha_audio_option_defaults() {
 		// Hero.
 		'hero_eyebrow'        => 'Importator Yamaha Audio în România · din stoc, livrat a doua zi lucrătoare',
 		'hero_title'          => 'Yamaha. Ascultă diferența.',
-		'hero_text'           => 'Receivere AV, amplificatoare și receivere stereo, streamere MusicCast, boxe și căști Yamaha — în stoc în București, livrate în 24 de ore. Până la 6 rate fără dobândă cu Card Avantaj.',
+		'hero_text'           => 'Receivere AV, amplificatoare și receivere stereo, streamere MusicCast, boxe și căști Yamaha — în stoc în București, livrate a doua zi lucrătoare. Până la 6 rate fără dobândă cu Card Avantaj.',
 		'hero_product'        => 0,
 		'hero_cta_label'      => 'Vezi ofertele Yamaha',
 		'hero_cta_url'        => '',
@@ -87,7 +87,7 @@ function yamaha_audio_option_defaults() {
 		// Categories + products.
 		'home_categories_exclude' => 'uncategorized',
 		'home_products_title' => 'Oferte Yamaha în stoc acum',
-		'home_products_text'  => 'Prețuri reduse față de recomandarea Yamaha. Livrare gratuită din București, în 24h.',
+		'home_products_text'  => 'Prețuri reduse față de recomandarea Yamaha. Livrare gratuită din București, a doua zi lucrătoare.',
 		'home_products_source'=> 'sale',
 		'home_products_count' => 8,
 		'home_exclude_cats'   => 'uncategorized',
@@ -107,7 +107,7 @@ function yamaha_audio_option_defaults() {
 		// Feature band (MusicCast / complete system).
 		'audio_eyebrow'       => 'MusicCast',
 		'audio_title'         => 'Toată casa, un singur sistem.',
-		'audio_text'          => 'MusicCast leagă receiverul, soundbar‑ul, boxele wireless și streamerul Yamaha într‑un singur sistem multiroom, controlat din telefon. Ne spui camerele, muzica și bugetul; îți compunem sistemul, ți‑l livrăm în 24 de ore și îl punem la punct împreună.',
+		'audio_text'          => 'MusicCast leagă receiverul, soundbar‑ul, boxele wireless și streamerul Yamaha într‑un singur sistem multiroom, controlat din telefon. Ne spui camerele, muzica și bugetul; îți compunem sistemul, ți‑l livrăm a doua zi lucrătoare și îl punem la punct împreună.',
 		'audio_cta_label'     => 'Vreau un sistem MusicCast',
 		'audio_cta2_label'    => 'Programează o audiție',
 

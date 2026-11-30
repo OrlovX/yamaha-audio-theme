@@ -324,7 +324,7 @@ function yamaha_audio_render_filters() {
 	<div class="hx-filter">
 		<h3 class="hx-filter__title"><?php esc_html_e( 'Disponibilitate', 'yamaha-audio' ); ?></h3>
 		<ul class="hx-filter__list">
-			<li><a class="hx-filter__opt<?php echo $state['stock'] ? ' is-on' : ''; ?>" href="<?php echo yamaha_audio_filter_url( array( 'stock' => ! $state['stock'] ) ); ?>" rel="nofollow"><span class="hx-filter__box"></span><?php esc_html_e( 'În stoc, livrare 24h', 'yamaha-audio' ); ?></a></li>
+			<li><a class="hx-filter__opt<?php echo $state['stock'] ? ' is-on' : ''; ?>" href="<?php echo yamaha_audio_filter_url( array( 'stock' => ! $state['stock'] ) ); ?>" rel="nofollow"><span class="hx-filter__box"></span><?php esc_html_e( 'În stoc, livrare a doua zi', 'yamaha-audio' ); ?></a></li>
 			<?php if ( yamaha_audio_showroom_tax() ) : ?>
 				<li><a class="hx-filter__opt<?php echo $state['showroom'] ? ' is-on' : ''; ?>" href="<?php echo yamaha_audio_filter_url( array( 'showroom' => ! $state['showroom'] ) ); ?>" rel="nofollow"><span class="hx-filter__box"></span><?php esc_html_e( 'Poate fi ascultat în showroom', 'yamaha-audio' ); ?></a></li>
 			<?php endif; ?>

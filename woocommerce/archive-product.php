@@ -39,7 +39,7 @@ $total = (int) wc_get_loop_prop( 'total' );
 			if ( $term && $term->description ) {
 				echo '<p class="hx-shop__text">' . wp_kses_post( wp_trim_words( $term->description, 40 ) ) . '</p>';
 			} elseif ( is_shop() ) {
-				echo '<p class="hx-shop__text">' . esc_html__( 'Tot ce vindem: în stoc, ascultat de noi, livrat în 24h.', 'yamaha-audio' ) . '</p>';
+				echo '<p class="hx-shop__text">' . esc_html__( 'Tot ce vindem: în stoc, ascultat de noi, livrat a doua zi lucrătoare.', 'yamaha-audio' ) . '</p>';
 			}
 			?>
 		</div>
@@ -95,7 +95,7 @@ $total = (int) wc_get_loop_prop( 'total' );
 					<li class="hx-helpcard">
 						<div>
 							<span class="hx-eyebrow"><?php esc_html_e( 'Nu știi ce ți se potrivește?', 'yamaha-audio' ); ?></span>
-							<span class="hx-helpcard__title"><?php esc_html_e( 'Spune‑ne camera, muzica și bugetul. Îți compunem sistemul și îl ai acasă în 24 de ore.', 'yamaha-audio' ); ?></span>
+							<span class="hx-helpcard__title"><?php esc_html_e( 'Spune‑ne camera, muzica și bugetul. Îți compunem sistemul și îl ai acasă a doua zi lucrătoare.', 'yamaha-audio' ); ?></span>
 						</div>
 						<div>
 							<a class="hx-btn hx-btn--primary hx-btn--sm" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Scrie‑ne pe WhatsApp', 'yamaha-audio' ); ?></a>
