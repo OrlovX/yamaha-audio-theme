@@ -69,7 +69,7 @@ function yamaha_audio_option_defaults() {
 		'pickup_promise'      => 'Sau ridicare din showroom Cotroceni, în aceeași zi.',
 		'backorder_promise'   => 'Produs la comandă: îl aducem pentru tine și te contactăm cu termenul de livrare după confirmarea comenzii.',
 		'outofstock_note'     => 'Momentan indisponibil. Scrie‑ne pe WhatsApp și îți spunem când revine în stoc.',
-		'single_why'          => 'Dealer autorizat Yamaha | Showroom în București, cu audiții | Livrare în 24 de ore din stoc',
+		'single_why'          => 'Importator Yamaha Audio în România | Showroom în București, cu audiții | Livrare în 24 de ore din stoc',
 		'warranty_text'       => 'Garanție 2 ani, service autorizat',
 		'returns_text'        => 'Retur în 14 zile',
 		'invoice_text'        => 'Factură fiscală, plată securizată',
