@@ -32,7 +32,7 @@
 	--hx-wrap: 1360px;
 	--hx-gutter: 40px;
 	--hx-header-h: 88px;
-	--hx-topbar-h: 0px;
+	--hx-topbar-h: 37px;
 	--hx-ease: cubic-bezier(.2, .7, .2, 1);
 
 	/* Derived tokens (the light theme below overrides them) */
@@ -176,8 +176,29 @@ input, select, textarea { font: inherit; color: inherit; }
    Header
    -------------------------------------------------------------------------- */
 
+/* Top bar (showroom · open now · WhatsApp) */
+.hx-topbar { position: sticky; top: 0; z-index: 61; background: var(--hx-bg-deep); border-bottom: 1px solid var(--hx-line); font-size: 13px; color: var(--hx-muted); height: var(--hx-topbar-h); }
+.hx-topbar__inner { display: flex; align-items: center; justify-content: center; gap: 8px 32px; flex-wrap: nowrap; height: calc(var(--hx-topbar-h) - 1px); overflow: hidden; }
+.hx-topbar__item { display: inline-flex; align-items: center; gap: 7px; color: var(--hx-muted); white-space: nowrap; }
+.hx-topbar__item strong { color: var(--hx-text-2); font-weight: 600; }
+a.hx-topbar__item:hover { color: var(--hx-text); }
+.hx-topbar .hx-icon { color: var(--hx-accent); flex: none; }
+.hx-topbar .hx-open { color: var(--hx-text-2); }
+@media (max-width: 900px) {
+	/* Before JS: a single scrollable row. With JS (.is-ticker): one centered message at a time. */
+	.hx-topbar__inner { justify-content: flex-start; gap: 6px 18px; overflow-x: auto; scrollbar-width: none; }
+	.hx-topbar__inner::-webkit-scrollbar { display: none; }
+	.hx-topbar__inner.is-ticker { position: relative; display: block; overflow: hidden; height: 36px; }
+	.hx-topbar__inner.is-ticker .hx-topbar__item {
+		position: absolute; left: 0; right: 0; top: 0; height: 36px; justify-content: center; padding: 0 4px;
+		opacity: 0; transform: translateY(8px); transition: opacity .35s var(--hx-ease), transform .35s var(--hx-ease); pointer-events: none;
+		white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+	}
+	.hx-topbar__inner.is-ticker .hx-topbar__item > span { overflow: hidden; text-overflow: ellipsis; }
+	.hx-topbar__inner.is-ticker .hx-topbar__item.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+}
 .hx-header {
-	position: sticky; top: 0; z-index: 60;
+	position: sticky; top: var(--hx-topbar-h); z-index: 60;
 	background: rgba(var(--hx-bg-rgb), .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 	border-bottom: 1px solid var(--hx-line);
 	transition: box-shadow .2s;

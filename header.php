@@ -23,7 +23,19 @@ $hx_address = yamaha_audio_opt( 'topbar_address' );
 $hx_email   = yamaha_audio_opt( 'topbar_email' );
 $hx_wa      = yamaha_audio_whatsapp_url();
 $hx_phone   = yamaha_audio_opt( 'phone' );
+list( $hx_open, $hx_open_label ) = yamaha_audio_open_state();
 ?>
+<div class="hx-topbar">
+	<div class="hx-wrap hx-topbar__inner" data-hx-ticker>
+		<a class="hx-topbar__item" href="<?php echo esc_url( yamaha_audio_opt( 'topbar_address_url' ) ); ?>" target="_blank" rel="noopener">
+			<?php echo yamaha_audio_icon( 'pin', 15 ); ?><strong><?php esc_html_e( 'Showroom', 'yamaha-audio' ); ?></strong> <span><?php echo esc_html( $hx_address ); ?></span>
+		</a>
+		<span class="hx-topbar__item hx-topbar__hours hx-open<?php echo $hx_open ? ' is-open' : ' is-closed'; ?>"<?php echo yamaha_audio_open_attrs(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?> title="<?php echo esc_attr( yamaha_audio_opt( 'topbar_hours' ) ); ?>"><span class="hx-open__led" aria-hidden="true"></span><span class="hx-open__label"><?php echo esc_html( $hx_open_label ); ?></span></span>
+		<?php if ( $hx_wa ) : ?>
+			<a class="hx-topbar__item hx-topbar__wa" href="<?php echo esc_url( $hx_wa ); ?>" target="_blank" rel="noopener"><?php echo yamaha_audio_icon( 'chat', 15 ); ?><span><?php echo esc_html( $hx_phone ); ?> · WhatsApp</span></a>
+		<?php endif; ?>
+	</div>
+</div>
 <header class="hx-header" id="hx-header">
 	<div class="hx-wrap hx-header__inner">
 		<button class="hx-iconbtn hx-burger" type="button" aria-controls="hx-mnav" aria-expanded="false" aria-label="<?php esc_attr_e( 'Meniu', 'yamaha-audio' ); ?>"><?php echo yamaha_audio_icon( 'menu', 22 ); ?></button>
