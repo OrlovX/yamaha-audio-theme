@@ -250,6 +250,9 @@ foreach ( $hx_rows as $row ) {
 	if ( ! $photos && $variable ) {
 		$photos = $hx_pick( $files, $token, null );
 	}
+	if ( ! $photos && 'x' === substr( $token, -1 ) ) {
+		$photos = $hx_pick( $files, $token . 'u', null ); // the X model looks like its XU sibling.
+	}
 	WP_CLI::log( sprintf( '%s %s | %s | %s | %s lei | %d photos', 'plan' === $hx_mode ? 'plan' : 'ADD ', $name, $sku . ( $variable ? ' (' . implode( '/', array_keys( $variants ) ) . ')' : '' ), $hx_cats[ $cat ][0], $first[1], count( $photos ) ) );
 	if ( ! $hx_apply ) {
 		continue;
