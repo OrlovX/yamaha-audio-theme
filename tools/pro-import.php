@@ -158,7 +158,8 @@ foreach ( $hx_list as $src ) {
 	$by_sku = wc_get_product_id_by_sku( $sku );
 	$same   = get_posts( array( 'post_type' => 'product', 'post_status' => 'any', 's' => str_replace( '-', ' ', $model ), 'fields' => 'ids', 'numberposts' => 3 ) );
 	$same   = array_filter( $same, static function ( $id ) use ( $model ) {
-		return false !== stripos( str_replace( array( ' ', '-' ), '', get_the_title( $id ) ), str_replace( '-', '', $model ) );
+		// The whole model as a word: "VXS3F" is not "VXS3FT".
+		return (bool) preg_match( '/(^|[^A-Za-z0-9])' . preg_quote( str_replace( '-', ' ', $model ), '/' ) . '($|[^A-Za-z0-9])/i', str_replace( '-', ' ', get_the_title( $id ) ) );
 	} );
 	if ( $found || $by_sku || $same ) {
 		WP_CLI::log( sprintf( 'already here, left alone: %s (#%d)', $name, $found ? $found[0] : ( $by_sku ?: reset( $same ) ) ) );
