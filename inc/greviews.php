@@ -106,7 +106,7 @@ function yamaha_audio_greviews_render( $context = 'home' ) {
 		return '' !== trim( $r['text'] );
 	} ) );
 	echo '<section class="hx-section hx-gr' . ( 'product' === $context ? ' hx-section--tight' : ' hx-wrap' ) . '">';
-	echo '<div class="hx-gr__head"><h2 class="hx-section__title">' . esc_html__( 'Ce spun clienții pe Google', 'yamaha-audio' ) . '</h2>';
+	echo '<div class="hx-gr__head"><h2 class="hx-section__title">' . esc_html( yamaha_audio_opt( 'greviews_title' ) ?: 'Clienții despre noi' ) . '</h2>';
 	echo '<a class="hx-gr__score" href="' . esc_url( $d['url'] ) . '" target="_blank" rel="noopener"><strong>' . esc_html( number_format_i18n( $d['rating'], 1 ) ) . '</strong>' . yamaha_audio_greviews_stars( $d['rating'] ) . '<span>' . esc_html( sprintf( _n( '%s recenzie pe Google', '%s recenzii pe Google', $d['count'], 'yamaha-audio' ), number_format_i18n( $d['count'] ) ) ) . '</span></a></div>';
 	if ( $reviews ) {
 		echo '<div class="hx-gr__list">';
