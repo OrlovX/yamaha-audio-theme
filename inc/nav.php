@@ -118,12 +118,14 @@ function yamaha_audio_nav_auto_desktop() {
 		$current  = yamaha_audio_nav_is_current( $t );
 		$has_mega = ! empty( $kids );
 		printf(
-			'<li class="hx-nav__item%s%s"><a class="hx-nav__link" href="%s"%s>%s</a>',
+			'<li class="hx-nav__item%s%s%s"><a class="hx-nav__link" href="%s"%s>%s%s</a>',
 			$has_mega ? ' has-mega' : '',
 			$current ? ' is-current' : '',
+			'pro-audio' === $t->slug ? ' is-pro' : '',
 			esc_url( get_term_link( $t ) ),
 			$has_mega ? ' aria-haspopup="true" aria-expanded="false"' : '',
-			esc_html( $t->name )
+			esc_html( $t->name ),
+			'pro-audio' === $t->slug ? '<span class="hx-nav__tag">' . esc_html__( 'Nou', 'yamaha-audio' ) . '</span>' : '' // the Pro range: marked so it stands out
 		);
 		if ( $has_mega ) {
 			// Columns: children that have their own children become headed columns; leaf children are grouped
@@ -173,7 +175,7 @@ function yamaha_audio_nav_auto_mobile() {
 		foreach ( $nodes as $node ) {
 			$t    = $node['term'];
 			$kids = $node['children'];
-			printf( '<li class="menu-item%s%s"><a href="%s">%s</a>', $kids ? ' menu-item-has-children' : '', yamaha_audio_nav_is_current( $t ) ? ' current-menu-item' : '', esc_url( get_term_link( $t ) ), esc_html( $t->name ) );
+			printf( '<li class="menu-item%s%s%s"><a href="%s">%s%s</a>', $kids ? ' menu-item-has-children' : '', yamaha_audio_nav_is_current( $t ) ? ' current-menu-item' : '', 0 === $depth && 'pro-audio' === $t->slug ? ' is-pro' : '', esc_url( get_term_link( $t ) ), esc_html( $t->name ), 0 === $depth && 'pro-audio' === $t->slug ? '<span class="hx-nav__tag">' . esc_html__( 'Nou', 'yamaha-audio' ) . '</span>' : '' );
 			if ( $kids ) {
 				echo '<ul class="sub-menu">';
 				printf( '<li class="menu-item"><a href="%s">%s</a></li>', esc_url( get_term_link( $t ) ), esc_html( sprintf( __( 'Toate: %s', 'yamaha-audio' ), $t->name ) ) );
