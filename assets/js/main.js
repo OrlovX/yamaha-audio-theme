@@ -1222,3 +1222,13 @@
 	bar.addEventListener('pointerleave', function () { over = false; set(); });
 	if ((window.pageYOffset || 0) > 6) { b.classList.add('hx-thaw'); }
 })();
+
+/* ---------- Search overlay (FiboSearch): a click on the empty area around the field closes it ---------- */
+document.addEventListener('click', function (e) {
+	var t = e.target;
+	if (!t || !t.classList) { return; }
+	if (t.classList.contains('dgwt-wcas-overlay-mobile') || t.classList.contains('dgwt-wcas-om-bar')) {
+		var r = document.querySelector('.js-dgwt-wcas-om-return');
+		if (r) { r.click(); }
+	}
+});
