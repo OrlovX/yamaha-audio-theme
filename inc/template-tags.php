@@ -250,7 +250,7 @@ function yamaha_audio_product_card( $product, $args = array() ) {
 	<a class="hx-card__media" href="<?php echo esc_url( $link ); ?>" tabindex="-1" aria-hidden="true">
 		<figure class="hx-stage"><?php echo $image; // phpcs:ignore ?></figure>
 		<?php if ( $percent && yamaha_audio_in_campaign( $product ) ) : ?>
-			<span class="hx-pill hx-pill--sale hx-pill--camp"><small><?php echo esc_html( yamaha_audio_campaign()['badge'] ); ?></small>−<?php echo (int) $percent; ?>%</span>
+			<span class="hx-pill hx-pill--sale hx-pill--camp"><small><?php echo esc_html( yamaha_audio_campaign()['badge'] ); ?></small><b class="hx-pill__pct">−<?php echo (int) $percent; ?>%</b></span>
 		<?php elseif ( $percent ) : ?>
 			<span class="hx-pill hx-pill--sale">−<?php echo (int) $percent; ?>%</span>
 		<?php elseif ( $product->is_featured() ) : ?>

@@ -74,7 +74,7 @@ $rates    = (int) yamaha_audio_opt( 'rates_count' );
 				<figure class="hx-stage hx-stage--spot">
 					<?php echo wp_get_attachment_image( $hero->get_image_id(), 'yamaha-audio-hero', false, array( 'class' => 'hx-hero__img', 'alt' => $hero->get_name(), 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 900px) 92vw, 560px', 'decoding' => 'async' ) ); ?>
 				</figure>
-				<?php if ( $hero_percent && yamaha_audio_campaign() ) : ?><span class="hx-pill hx-pill--sale hx-pill--lg hx-pill--camp"><small><?php echo esc_html( yamaha_audio_campaign()['badge'] ); ?></small>−<?php echo (int) $hero_percent; ?>%</span>
+				<?php if ( $hero_percent && yamaha_audio_campaign() ) : ?><span class="hx-pill hx-pill--sale hx-pill--lg hx-pill--camp"><small><?php echo esc_html( yamaha_audio_campaign()['badge'] ); ?></small><b class="hx-pill__pct">−<?php echo (int) $hero_percent; ?>%</b></span>
 				<?php elseif ( $hero_percent ) : ?><span class="hx-pill hx-pill--sale hx-pill--lg">−<?php echo (int) $hero_percent; ?>%</span><?php endif; ?>
 			</a>
 			<div class="hx-spot__body">

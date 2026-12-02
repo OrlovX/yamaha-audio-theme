@@ -2401,6 +2401,11 @@ body:has(.cky-btn-revisit-wrapper.cky-revisit-bottom-left) .hxr-card--left { bot
 @media print { .hx-snow { display: none; } }
 
 /* Winter decor (with the snowfall switch): a snowflake on the campaign badge; the campaign bar is frosted over (ice crystals growing in from the sides) at the top of the page and thaws when the visitor scrolls or points at it. Falling flakes pass behind the bar. */
+/* Winter and holiday campaigns: the badge shows the campaign name only, no discount percentage */
+.hx-pill__pct { font-weight: inherit; }
+.hx-camp--winter .hx-pill--camp .hx-pill__pct, .hx-camp--red .hx-pill--camp .hx-pill__pct { display: none; }
+.hx-camp--winter .hx-pill--camp small, .hx-camp--red .hx-pill--camp small { font-size: 10px; opacity: 1; padding: 2px 0; }
+.hx-camp--winter .hx-pill--camp.hx-pill--lg small, .hx-camp--red .hx-pill--camp.hx-pill--lg small { font-size: 12px; }
 .hx-fx-snow .hx-pill--camp small::before { content: "\2744\FE0E"; margin-right: .45em; font-weight: 400; letter-spacing: 0; }
 @property --hx-ice { syntax: "<number>"; inherits: false; initial-value: 1; }
 .hx-fx-snow .hx-campbar { z-index: 56; border-bottom-color: rgba(214, 236, 255, .45); }

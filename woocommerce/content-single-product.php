@@ -22,7 +22,7 @@ $percent = yamaha_audio_discount_percent( $product );
 
 	<div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'hx-single__top', $product ); ?>>
 		<div class="hx-single__gallery">
-			<?php if ( $percent && yamaha_audio_in_campaign( $product ) ) : ?><span class="hx-pill hx-pill--sale hx-pill--lg hx-pill--camp"><small><?php echo esc_html( yamaha_audio_campaign()['badge'] ); ?></small>−<?php echo (int) $percent; ?>%</span>
+			<?php if ( $percent && yamaha_audio_in_campaign( $product ) ) : ?><span class="hx-pill hx-pill--sale hx-pill--lg hx-pill--camp"><small><?php echo esc_html( yamaha_audio_campaign()['badge'] ); ?></small><b class="hx-pill__pct">−<?php echo (int) $percent; ?>%</b></span>
 			<?php elseif ( $percent ) : ?><span class="hx-pill hx-pill--sale hx-pill--lg">−<?php echo (int) $percent; ?>%</span><?php endif; ?>
 			<?php do_action( 'woocommerce_before_single_product_summary' ); ?>
 		</div>
