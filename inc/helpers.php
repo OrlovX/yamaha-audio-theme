@@ -510,7 +510,7 @@ function yamaha_audio_preclean_html( $html ) {
 	$html = preg_replace( '/<div class="(brand-logo|short-description-awards)">.*?<\/div>/is', '', $html );
 	$html = preg_replace( '/<img[^>]*src=""[^>]*>/i', '', $html );
 	$html = preg_replace( '/\[[^\]]+\]/', '', $html );
-	$html = preg_replace( '/\/h[1-6]&gt;|\/h[1-6]>/i', '', $html );
+	$html = preg_replace( '/\/h[1-6]&gt;|(?<!<)\/h[1-6]>/i', '', $html ); // only stray fragments, never a real closing tag
 	$html = preg_replace( '/(&lt;|<)(?=\s*(<\/|\r|\n|$))/', '', $html ); // "Title<" fragments
 	$html = preg_replace( '/<(p|div)>\s*(&nbsp;|\s)*<\/\1>/i', '', $html ); // empty paragraphs
 	return yamaha_audio_fix_heading_blocks( $html );
@@ -665,7 +665,7 @@ function yamaha_audio_product_lead( $product, $max_words = 32 ) {
 			continue;
 		}
 		$html = yamaha_audio_preclean_html( strip_shortcodes( $html ) );
-		$html = preg_replace( '/\/?h[1-6]&gt;|\/h[1-6]>/i', '</p><p>', $html ); // broken heading fragments act as block breaks
+		$html = preg_replace( '/\/?h[1-6]&gt;|(?<!<)\/h[1-6]>/i', '</p><p>', $html ); // broken heading fragments act as block breaks
 		// Split on block boundaries so headings that just repeat the product name can be dropped.
 		$blocks = preg_split( '/<\/?(p|h[1-6]|li|div|br)[^>]*>/i', $html );
 		foreach ( $blocks as $b ) {
