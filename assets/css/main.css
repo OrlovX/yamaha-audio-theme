@@ -2240,9 +2240,9 @@ html[data-theme="dark"] .hx .wc_payment_method > label::after { background-color
 .hx-swatch.is-on .hx-swatch__name { color: var(--hx-text); font-weight: 600; }
 .hx-swatch:disabled, .hx-pill:disabled { opacity: .35; cursor: not-allowed; }
 .hx-swatch:focus-visible .hx-swatch__frame img, .hx-pill:focus-visible { outline: 2px solid var(--hx-accent); outline-offset: 2px; }
-.hx-pill { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(var(--hx-fg-rgb), .18); background: transparent; color: var(--hx-text-2); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
-.hx-pill:hover:not(:disabled) { border-color: rgba(var(--hx-fg-rgb), .4); color: var(--hx-text); }
-.hx-pill.is-on { border-color: var(--hx-accent); box-shadow: inset 0 0 0 1px var(--hx-accent); color: var(--hx-text); font-weight: 600; }
+button.hx-pill { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(var(--hx-fg-rgb), .18); background: transparent; color: var(--hx-text-2); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+button.hx-pill:hover:not(:disabled) { border-color: rgba(var(--hx-fg-rgb), .4); color: var(--hx-text); }
+button.hx-pill.is-on { border-color: var(--hx-accent); box-shadow: inset 0 0 0 1px var(--hx-accent); color: var(--hx-text); font-weight: 600; }
 table.variations tr.hx-finish-replaced, .tm-extra-product-options .hx-finish-replaced { display: none !important; }
 form.variations_form.hx-has-finish table.variations:not(:has(tr:not(.hx-finish-replaced))) { display: none; }
 
