@@ -2395,3 +2395,7 @@ body:has(.cky-btn-revisit-wrapper.cky-revisit-bottom-left) .hxr-card--left { bot
 	.hx-consent__btns .hx-btn { flex: 1 1 120px; min-height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) { .hx-consent { transition: none; transform: none; } }
+
+/* Winter campaign: snowfall layer (over the page, never catches clicks) */
+.hx-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 55; pointer-events: none; opacity: .75; }
+@media print { .hx-snow { display: none; } }

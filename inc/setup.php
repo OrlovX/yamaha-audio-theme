@@ -204,6 +204,9 @@ add_filter( 'body_class', function ( $classes ) {
 	$classes[] = 'hx';
 	if ( function_exists( 'yamaha_audio_campaign' ) && yamaha_audio_campaign() ) {
 		$classes[] = 'hx-camp hx-camp--' . yamaha_audio_campaign()['style'];
+		if ( yamaha_audio_opt( 'camp_snow' ) && in_array( yamaha_audio_campaign()['style'], array( 'winter', 'red' ), true ) ) {
+			$classes[] = 'hx-fx-snow';
+		}
 	}
 	if ( class_exists( 'WooCommerce' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
 		$classes[] = 'hx-checkout-flow';

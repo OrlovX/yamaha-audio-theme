@@ -130,6 +130,7 @@ function yamaha_audio_option_defaults() {
 		'camp_end'            => '2026-12-02 23:59',
 		'camp_url'            => '',
 		'camp_bar'            => true,
+		'camp_snow'           => true,
 		'camp_badge'          => '',
 
 		// Footer.
@@ -250,6 +251,7 @@ add_action(
 			array( 'hx_campaign', 'camp_end', 'Sfârșit (AAAA-LL-ZZ HH:MM, opțional – numărătoare inversă și oprire automată)', 'text' ),
 			array( 'hx_campaign', 'camp_url', 'Link buton „Vezi ofertele” (gol = pagina Promoții)', 'url' ),
 			array( 'hx_campaign', 'camp_bar', 'Afișează bara de campanie sub header', 'checkbox' ),
+			array( 'hx_campaign', 'camp_snow', 'Efect de ninsoare discret (stilurile Winter și Red)', 'checkbox' ),
 			array( 'hx_campaign', 'camp_badge', 'Text pe etichetele de preț (gol = numele campaniei)', 'text' ),
 
 			array( 'hx_footer', 'newsletter_shortcode', 'Shortcode formular newsletter (ex. Contact Form 7)', 'text' ),

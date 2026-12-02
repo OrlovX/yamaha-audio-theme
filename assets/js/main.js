@@ -1167,3 +1167,42 @@
 		window.dataLayer.push({ event: 'hx_contact', contact_method: method });
 	}, true);
 })();
+
+/* ---------- Winter campaign: a light snowfall behind the page content (off for reduced motion, paused in a hidden tab) ---------- */
+(function () {
+	if (!document.body.classList.contains('hx-fx-snow') || !window.requestAnimationFrame) { return; }
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+	var c = document.createElement('canvas');
+	c.className = 'hx-snow';
+	c.setAttribute('aria-hidden', 'true');
+	document.body.appendChild(c);
+	var ctx = c.getContext('2d'), w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [], raf = 0, last = 0;
+	var light = function () {
+		var t = document.documentElement.getAttribute('data-theme');
+		return t ? t === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+	};
+	var size = function () {
+		w = window.innerWidth; h = window.innerHeight;
+		c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		var n = Math.round(Math.min(70, Math.max(26, w / 18)));
+		while (flakes.length < n) { flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.2, v: 14 + Math.random() * 26, s: Math.random() * 6.28, a: .35 + Math.random() * .5 }); }
+		flakes.length = n;
+	};
+	var draw = function (now) {
+		raf = requestAnimationFrame(draw);
+		var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+		ctx.clearRect(0, 0, w, h);
+		var rgb = light() ? '120,150,205' : '255,255,255';
+		for (var i = 0; i < flakes.length; i++) {
+			var f = flakes[i];
+			f.y += f.v * dt; f.s += dt; f.x += Math.sin(f.s) * 12 * dt;
+			if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+			ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fillStyle = 'rgba(' + rgb + ',' + f.a + ')'; ctx.fill();
+		}
+	};
+	var run = function () { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(draw); } };
+	var halt = function () { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+	size(); run();
+	window.addEventListener('resize', size, { passive: true });
+	document.addEventListener('visibilitychange', function () { document.hidden ? halt() : run(); });
+})();

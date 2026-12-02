@@ -815,7 +815,7 @@ function yamaha_audio_campaign() {
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
 			define( 'DONOTCACHEPAGE', true );
 		}
-		$names = array( 'winter' => array( 'Winter Sales', 'Reduceri de iarnă, până la Anul Nou.' ), 'red' => array( 'Crăciun', 'Ofertele de Crăciun: cadouri care se aud.' ) );
+		$names = array( 'winter' => array( 'Reduceri de iarnă', 'Prețuri de iarnă la hi‑fi, până în februarie.' ), 'red' => array( 'Sărbători de iarnă', 'Oferte de sărbători: cadouri care se aud.' ) );
 		$name  = isset( $_GET['hx_camp_name'] ) ? sanitize_text_field( wp_unslash( $_GET['hx_camp_name'] ) ) : ( $names[ $preview ][0] ?? (string) yamaha_audio_opt( 'camp_name' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$end   = current_datetime()->getTimestamp() + 12 * DAY_IN_SECONDS;
 		$camp  = array(
