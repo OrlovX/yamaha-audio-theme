@@ -809,6 +809,26 @@ function yamaha_audio_campaign() {
 		return $camp;
 	}
 	$camp = null;
+	// Preview of a campaign look, for this page view only: ?hx_camp=winter (or red, black…), optional &hx_camp_name=…
+	$preview = isset( $_GET['hx_camp'] ) ? sanitize_key( wp_unslash( $_GET['hx_camp'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( $preview && in_array( $preview, array( 'neon', 'black', 'winter', 'red' ), true ) ) {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		$names = array( 'winter' => array( 'Winter Sales', 'Reduceri de iarnă, până la Anul Nou.' ), 'red' => array( 'Crăciun', 'Ofertele de Crăciun: cadouri care se aud.' ) );
+		$name  = isset( $_GET['hx_camp_name'] ) ? sanitize_text_field( wp_unslash( $_GET['hx_camp_name'] ) ) : ( $names[ $preview ][0] ?? (string) yamaha_audio_opt( 'camp_name' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$end   = current_datetime()->getTimestamp() + 12 * DAY_IN_SECONDS;
+		$camp  = array(
+			'name'    => $name ?: 'Sale',
+			'tagline' => $names[ $preview ][1] ?? (string) yamaha_audio_opt( 'camp_tagline' ),
+			'style'   => $preview,
+			'badge'   => $name ?: 'Sale',
+			'end_ts'  => $end,
+			'end_txt' => wp_date( 'j F', $end ),
+			'url'     => get_page_by_path( 'promotii' ) ? get_permalink( get_page_by_path( 'promotii' ) ) : home_url( '/' ),
+		);
+		return $camp;
+	}
 	if ( ! yamaha_audio_opt( 'camp_enabled' ) ) {
 		return $camp;
 	}
