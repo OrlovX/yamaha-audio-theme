@@ -245,4 +245,6 @@ $wa_system = yamaha_audio_whatsapp_url( __( 'Bună! Vreau un sistem Yamaha / Mus
 	</div>
 </section>
 
+<?php yamaha_audio_greviews_render( 'home' ); ?>
+
 <?php get_footer(); ?>

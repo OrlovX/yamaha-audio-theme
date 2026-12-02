@@ -331,6 +331,7 @@ function yamaha_audio_single_sections() {
 	}
 
 	yamaha_audio_single_faq();
+	yamaha_audio_greviews_render( 'product' );
 
 	// Reviews: the list when there are any, and always the form, so the first one can be written.
 	if ( comments_open() ) {

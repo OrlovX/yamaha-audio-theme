@@ -73,6 +73,10 @@ function yamaha_audio_option_defaults() {
 		'warranty_text'       => 'Garanție 2 ani, service autorizat',
 		'review_request_enabled' => false,
 		'review_request_days' => 7,
+		'greviews_enabled'    => true,
+		'greviews_api_key'    => '',
+		'greviews_place_id'   => '',
+		'greviews_query'      => 'HIFI Expert, Bulevardul Eroii Sanitari 89, București',
 		'returns_text'        => 'Retur în 14 zile',
 		'invoice_text'        => 'Factură fiscală, plată securizată',
 
@@ -198,6 +202,10 @@ add_action(
 			array( 'hx_promises', 'invoice_text', 'Plată / factură', 'text' ),
 			array( 'hx_promises', 'review_request_enabled', 'Trimite clientului o invitație de recenzie după ce comanda este finalizată', 'checkbox' ),
 			array( 'hx_promises', 'review_request_days', 'Invitația de recenzie: la câte zile după finalizare', 'number' ),
+			array( 'hx_promises', 'greviews_enabled', 'Recenzii Google: afișează pe prima pagină și pe paginile de produs', 'checkbox' ),
+			array( 'hx_promises', 'greviews_api_key', 'Recenzii Google: cheia API (Google Maps Platform – Places API New)', 'text' ),
+			array( 'hx_promises', 'greviews_query', 'Recenzii Google: numele și adresa profilului (pentru găsirea automată)', 'text' ),
+			array( 'hx_promises', 'greviews_place_id', 'Recenzii Google: Place ID (opțional; gol = găsit automat)', 'text' ),
 
 			array( 'hx_hero', 'hero_eyebrow', 'Text mic deasupra titlului', 'text' ),
 			array( 'hx_hero', 'hero_title', 'Titlu', 'text' ),
