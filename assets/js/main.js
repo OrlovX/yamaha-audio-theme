@@ -1206,3 +1206,19 @@
 	window.addEventListener('resize', size, { passive: true });
 	document.addEventListener('visibilitychange', function () { document.hidden ? halt() : run(); });
 })();
+
+/* ---------- Winter campaign: the campaign bar is frozen at the top of the page and thaws on scroll or when pointed at ---------- */
+(function () {
+	var b = document.body, bar = document.querySelector('.hx-campbar');
+	if (!bar || !b.classList.contains('hx-fx-snow')) { return; }
+	var t = 0, over = false;
+	var set = function () {
+		clearTimeout(t);
+		if (over || (window.pageYOffset || 0) > 6) { b.classList.add('hx-thaw'); return; }
+		t = setTimeout(function () { b.classList.remove('hx-thaw'); }, 1400);
+	};
+	window.addEventListener('scroll', set, { passive: true });
+	bar.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; set(); } });
+	bar.addEventListener('pointerleave', function () { over = false; set(); });
+	if ((window.pageYOffset || 0) > 6) { b.classList.add('hx-thaw'); }
+})();
