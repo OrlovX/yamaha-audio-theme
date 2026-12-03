@@ -6,7 +6,8 @@
 global $wpdb;
 $apply = isset( $args ) && in_array( 'apply', (array) $args, true );
 $names = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'wf\_feed\_%' OR option_name LIKE 'wf\_config%'" );
-$lists = array( 'mattributes' => 'gtin', 'type' => 'attribute', 'attributes' => 'gtin_upc_ean_isbn', 'default' => '', 'prefix' => '', 'suffix' => '', 'output_type' => array( '1' ), 'limit' => '' );
+// CTX Feed's own name for Google's g:gtin is "upc"; a column called "gtin" comes out as a bare <gtin> tag, which Google ignores.
+$lists = array( 'mattributes' => 'upc', 'type' => 'attribute', 'attributes' => 'gtin_upc_ean_isbn', 'default' => '', 'prefix' => '', 'suffix' => '', 'output_type' => array( '1' ), 'limit' => '' );
 foreach ( $names as $name ) {
 	$value = get_option( $name );
 	if ( ! is_array( $value ) ) {
@@ -18,8 +19,22 @@ foreach ( $names as $name ) {
 		echo "$name: not a Google feed, left alone\n";
 		continue;
 	}
-	if ( in_array( 'gtin', $rules['mattributes'], true ) ) {
-		echo "$name: already sends gtin\n";
+	$at = array_search( 'gtin', $rules['mattributes'], true );
+	if ( false !== $at ) {
+		$rules['mattributes'][ $at ] = 'upc';
+		if ( $nested ) {
+			$value['feedrules'] = $rules;
+		} else {
+			$value = $rules;
+		}
+		if ( $apply ) {
+			update_option( $name, $value, false );
+		}
+		echo "$name: gtin column " . ( $apply ? 'renamed' : 'would be renamed' ) . " to upc (g:gtin)\n";
+		continue;
+	}
+	if ( in_array( 'upc', $rules['mattributes'], true ) ) {
+		echo "$name: already sends g:gtin\n";
 		continue;
 	}
 	$count = count( $rules['mattributes'] );
