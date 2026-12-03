@@ -296,7 +296,16 @@ foreach ( $hx_items as $it ) {
 		continue;
 	}
 	$id = wc_get_product_id_by_sku( $sku );
-	$p  = $id ? wc_get_product( $id ) : null;
+	if ( ! $id ) { // a product with colours keeps its SKUs on the variations
+		foreach ( array( '-BK', '-WH', '-SI' ) as $suffix ) {
+			$vid = wc_get_product_id_by_sku( $sku . $suffix );
+			if ( $vid ) {
+				$id = wp_get_post_parent_id( $vid );
+				break;
+			}
+		}
+	}
+	$p = $id ? wc_get_product( $id ) : null;
 	if ( ! $p ) {
 		$hx_n['missing'][] = $sku;
 		continue;
