@@ -209,7 +209,10 @@ function yamaha_audio_single_why() {
 	echo '</ul>';
 }
 
-function yamaha_audio_qty_text( $qty ) {
+function yamaha_audio_qty_text( $qty, $kind = '' ) {
+	if ( 'low' === $kind ) {
+		return (string) (int) $qty; // "Ultimele bucăți · 2": the label already says pieces.
+	}
 	return sprintf( _n( '%d bucată', '%d bucăți', (int) $qty, 'yamaha-audio' ), (int) $qty );
 }
 
@@ -222,7 +225,7 @@ function yamaha_audio_single_promises() {
 	$kind = $a['kind'];
 	echo '<div class="hx-promise" data-hx-promise data-kind="' . esc_attr( $kind ) . '">';
 	echo '<span class="hx-stock hx-stock--' . esc_attr( $a['class'] ) . ' hx-promise__stock"><span class="hx-stock__dot"></span><span data-hx-stock-label>' . esc_html( $a['label'] ) . '</span>';
-	echo '<span data-hx-stock-qty>' . ( null !== $a['qty'] && $a['qty'] > 0 && $a['qty'] <= 5 ? ' · ' . esc_html( yamaha_audio_qty_text( $a['qty'] ) ) : '' ) . '</span></span>';
+	echo '<span data-hx-stock-qty>' . ( null !== $a['qty'] && $a['qty'] > 0 && $a['qty'] <= 5 ? ' · ' . esc_html( yamaha_audio_qty_text( $a['qty'], $a['kind'] ?? '' ) ) : '' ) . '</span></span>';
 	$in = in_array( $kind, array( 'instock', 'low' ), true );
 	echo '<span class="hx-promise__line" data-hx-line="instock"' . ( $in ? '' : ' hidden' ) . '>' . esc_html( yamaha_audio_opt( 'delivery_promise' ) ) . '</span>';
 	$pickup = yamaha_audio_opt( 'pickup_promise' );
@@ -241,7 +244,7 @@ add_filter( 'woocommerce_available_variation', function ( $data, $product, $vari
 		'kind'     => $a['kind'],
 		'class'    => $a['class'],
 		'label'    => $a['label'],
-		'qty_text' => null !== $a['qty'] && $a['qty'] > 0 && $a['qty'] <= 5 ? ' · ' . yamaha_audio_qty_text( $a['qty'] ) : '',
+		'qty_text' => null !== $a['qty'] && $a['qty'] > 0 && $a['qty'] <= 5 ? ' · ' . yamaha_audio_qty_text( $a['qty'], $a['kind'] ?? '' ) : '',
 	);
 	return $data;
 }, 10, 3 );
