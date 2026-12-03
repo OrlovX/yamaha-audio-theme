@@ -9,8 +9,8 @@
 $hx_mode = isset( $args[0] ) ? (string) $args[0] : 'plan';
 $hx_only = isset( $args[1] ) ? (string) $args[1] : '';
 $hx_items = array(
-	array( 'YAM-HS3', 'HS3', 'business/audio/products/speakers/hs-series/' ),
-	array( 'YAM-HS4', 'HS4', 'business/audio/products/speakers/hs-series/' ),
+	array( 'YAM-HS3', 'HS3', 'business/audio/products/speakers/hs_3_4_inches/' ),
+	array( 'YAM-HS4', 'HS4', 'business/audio/products/speakers/hs_3_4_inches/' ),
 	array( 'YAM-HS8S', 'HS8S', 'business/audio/products/speakers/hs-series/' ),
 	array( 'YAM-MS101-4', 'MS101-4', 'business/audio/products/speakers/ms101-4/' ),
 	array( 'YAM-MG06', 'MG06', 'business/audio/products/mixers/mg/' ),
@@ -24,12 +24,12 @@ $hx_items = array(
 	array( 'YAM-MG16XU', 'MG16XU', 'business/audio/products/mixers/mg/' ),
 	array( 'YAM-MG20', 'MG20', 'business/audio/products/mixers/mg/' ),
 	array( 'YAM-MG20XU', 'MG20XU', 'business/audio/products/mixers/mg/' ),
-	array( 'YAM-MGP32X', 'MGP32X', 'business/audio/products/mixers/mgp/' ),
+	array( 'YAM-MGP32X', 'MGP32X A', 'business/audio/products/mixers/mgp/' ),
 	array( 'YAM-MGX12', 'MGX12', 'business/audio/products/mixers/mgx/mgx12/' ),
 	array( 'YAM-MGX12V', 'MGX12V', 'business/audio/products/mixers/mgx/mgx12v/' ),
 	array( 'YAM-MGX16', 'MGX16', 'business/audio/products/mixers/mgx/mgx16/' ),
 	array( 'YAM-MGX16V', 'MGX16V', 'business/audio/products/mixers/mgx/mgx16v/' ),
-	array( 'YAM-DM3S', 'DM3S', 'business/audio/products/mixers/dm3/' ),
+	array( 'YAM-DM3S', 'DM3 Standard', 'business/audio/products/mixers/dm3/' ),
 	array( 'YAM-DM3', 'DM3', 'business/audio/products/mixers/dm3/' ),
 	array( 'YAM-TF1', 'TF1', 'audio/portable-pa/products/mixers/tf/' ),
 	array( 'YAM-TF3', 'TF3', 'audio/portable-pa/products/mixers/tf/' ),
