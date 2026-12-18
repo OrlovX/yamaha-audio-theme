@@ -1543,6 +1543,20 @@ form.cart .wpa_hidden_field, form.cart .wpa-admin-notice, form.cart .wpa-test-ms
 .star-rating::before { content: "\2605\2605\2605\2605\2605"; opacity: .25; position: absolute; left: 0; top: 0; }
 .star-rating span { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; }
 .star-rating span::before { content: "\2605\2605\2605\2605\2605"; position: absolute; left: 0; top: 0; }
+/* Review form: WooCommerce turns the rating into five text links ("5 din 5 stele"). Its own stylesheet, which
+   draws them as stars, is not loaded here, so draw them: five tappable stars, filled up to the one chosen. */
+.comment-form-rating p.stars { margin: .35rem 0 0; line-height: 1; }
+p.stars span { display: inline-flex; gap: .1rem; }
+p.stars a { position: relative; display: inline-block; width: 2.75rem; height: 2.75rem; overflow: hidden; white-space: nowrap; text-indent: -999em; text-decoration: none; color: var(--hx-accent); -webkit-tap-highlight-color: transparent; }
+p.stars a::before { content: "\2605"; position: absolute; inset: 0; display: grid; place-items: center; text-indent: 0; font-size: 2.1rem; line-height: 1; opacity: .28; transition: opacity .12s ease, transform .12s ease; }
+p.stars a:active::before { transform: scale(.88); }
+p.stars.selected a::before { opacity: 1; }
+p.stars.selected a.active ~ a::before { opacity: .28; }
+@media (hover: hover) {
+  p.stars:hover a::before { opacity: 1; }
+  p.stars:hover a:hover ~ a::before { opacity: .28; }
+}
+p.stars a:focus-visible { outline: 2px solid var(--hx-accent); outline-offset: 2px; border-radius: 8px; }
 
 /* Sticky buy bar */
 .hx-buybar {
